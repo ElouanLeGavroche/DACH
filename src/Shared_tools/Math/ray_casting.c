@@ -34,7 +34,7 @@ void ray_casting(tuple_int_duo size_window, st_mouse mouse, st_camera camera, st
     float amplitude = norm.b - norm.a;
 
     norm_mouse_pos.a = ((mouse.pos_x) / (size_window.a) * amplitude + norm.a);
-    norm_mouse_pos.b = ((size_window.b - mouse.pos_y)/ (size_window.b) * (norm.a - norm.b) + norm.b);
+    norm_mouse_pos.b = -((size_window.b - mouse.pos_y)/ (size_window.b) * (norm.a - norm.b) + norm.b);
 
       /**********************/
      /*   Viseur camera    */
@@ -68,4 +68,17 @@ void ray_casting(tuple_int_duo size_window, st_mouse mouse, st_camera camera, st
     float t = camera.far_z;
     printf("%f, %f\n", norm_mouse_pos.a, norm_mouse_pos.b);
 
+}
+
+bool ray_box(st_ray ray, vec3 box_min, vec3 box_max, float *t_hit, int *axis)
+{
+    // Calcule des intervalles par axe
+    /*
+      t1 = (Bmin - Origine) / D
+      t2 = (Bmax - Origine) / D
+    */
+
+    float t1, t2;
+    t1 = (box_min[0] = ray.origin[0]) / ray.direction[0];
+    printf("%f\n", t1);
 }

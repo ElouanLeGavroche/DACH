@@ -57,9 +57,21 @@ void update_logic_game(st_context *state)
         move_camera(&state->render.camera, (state->render.camera.target > 0.0f) ? ROTATE_L : ROTATE_R);
     }
 
-    st_ray ray = {0};
-    ray_casting((tuple_int_duo){state->width, state->height}, state->mouse, state->render.camera, &ray);
+    st_ray ray2 = {0};
+    ray_casting((tuple_int_duo){state->width, state->height}, state->mouse, state->render.camera, &ray2);
     
+    st_ray ray = {
+    .origin    = {  8.9f,   4.3f,   8.8f },
+    .direction = { -0.66f, -0.37f, -0.66f }
+    };
+    vec3 box_min = { 1.0f, 0.196f, 1.0f };
+    vec3 box_max = { 3.0f, 0.604f, 3.0f };
+
+    float t = 0.0f;
+    int axis = -1;
+    bool hit = ray_box(ray, box_min, box_max, &t, &axis);
+    printf("touche=%d t=%f axe=%d\n", hit, t, axis);
+
     zoom_camera(&state->render.camera, &state->mouse);    
 }
 
