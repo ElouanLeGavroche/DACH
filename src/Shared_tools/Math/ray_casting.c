@@ -35,7 +35,6 @@ void ray_casting(tuple_int_duo size_window, st_mouse mouse, st_camera camera, st
 
     norm_mouse_pos.a = ((mouse.pos_x) / (size_window.a) * amplitude + norm.a);
     norm_mouse_pos.b = -((size_window.b - mouse.pos_y)/ (size_window.b) * (norm.a - norm.b) + norm.b);
-
       /**********************/
      /*   Viseur camera    */
     /**********************/
@@ -62,7 +61,7 @@ void ray_casting(tuple_int_duo size_window, st_mouse mouse, st_camera camera, st
 
     // Récupéré les 3 premier float (x, y, z)
     glm_vec3_copy(world_point, res->origin);
-    glm_vec3_copy(camera.front, res->direction);
+    glm_vec3_negate_to(camera.front, res->direction);
     glm_vec3_normalize(res->direction);
 
     float t = camera.far_z;
@@ -72,13 +71,63 @@ void ray_casting(tuple_int_duo size_window, st_mouse mouse, st_camera camera, st
 
 bool ray_box(st_ray ray, vec3 box_min, vec3 box_max, float *t_hit, int *axis)
 {
-    // Calcule des intervalles par axe
-    /*
-      t1 = (Bmin - Origine) / D
-      t2 = (Bmax - Origine) / D
-    */
+    float temp;
+    float tmin = -FLT_MAX; 
+    float tmax = FLT_MAX;
+    int hit_axis = -1;
 
-    float t1, t2;
-    t1 = (box_min[0] = ray.origin[0]) / ray.direction[0];
-    printf("%f\n", t1);
+    int i;
+    // Accès sous forme de tableaux pour boucler proprement sur les 3 axes 
+    float orig[3] = { ray.origin[0], ray.origin[1], ray.origin[2] };
+    float dir[3]  = { ray.direction[0],    ray.direction[1],    ray.direction[2] };
+    float bmin[3] = { box_min[0],    box_min[1],    box_min[2] };
+    float bmax[3] = { box_max[0],    box_max[1],    box_max[2] };
+
+    for (i = 0; i < 3; i++) 
+    {
+
+        // Calcul des intersections t1 et t2 avec les deux plans de l'axe i avec la formule 
+        float t1 = (bmin[i] - orig[i]) / dir[i];
+        float t2 = (bmax[i] - orig[i]) / dir[i];
+
+        if (t1 > t2) 
+        {
+            temp = t1;
+            t1 = t2;
+            t2 = temp;
+        }
+
+        if (t1 > tmin) 
+        {
+            tmin = t1;
+            hit_axis = i;
+        }
+
+        if (t2 < tmax) 
+        {
+            tmax = t2;
+        }
+
+        if (tmin > tmax) 
+        {
+            return false;
+        }
+    
+    }
+
+    if (tmax < 0.0f) 
+    {
+        return false;
+    }
+
+    if (tmin < 0.0f) 
+    {
+        if (t_hit) *t_hit = tmax;
+    } else 
+    {
+        if (t_hit) *t_hit = tmin;
+    }
+
+    if (axis) *axis = hit_axis;
+    return true;
 }

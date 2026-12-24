@@ -2,6 +2,8 @@
 
 void update_logic_game(st_context *state)
 {
+
+    st_game_model *game_model = (st_game_model *)state->model;
     // Géré les inputs
     if(state->inputs.release[KEY_DOWN] == true)
     {
@@ -60,17 +62,35 @@ void update_logic_game(st_context *state)
     st_ray ray2 = {0};
     ray_casting((tuple_int_duo){state->width, state->height}, state->mouse, state->render.camera, &ray2);
     
-    st_ray ray = {
-    .origin    = {  8.9f,   4.3f,   8.8f },
-    .direction = { -0.66f, -0.37f, -0.66f }
-    };
-    vec3 box_min = { 1.0f, 0.196f, 1.0f };
-    vec3 box_max = { 3.0f, 0.604f, 3.0f };
-
+    int i;
+    int x, y;
+    
     float t = 0.0f;
     int axis = -1;
-    bool hit = ray_box(ray, box_min, box_max, &t, &axis);
-    printf("touche=%d t=%f axe=%d\n", hit, t, axis);
+    bool hit;
+
+    int num_tiles = game_model->country->size_x * game_model->country->size_y; 
+
+    for (i = 0; i < num_tiles; i ++)
+    {
+        // Verifier les cases vides
+        if(game_model->country->tiles[i].type != 0)
+        {
+            st_country *c = game_model->country;
+            float cx = 2.0f * (i % c->size_x);   // centre en x
+            float cz = 2.0f * (i / c->size_x);   // centre en z
+            float h  = c->tiles[i].height;
+
+            vec3 tile_min = { cx - 1.0f, h - 0.204f, cz - 1.0f };
+            vec3 tile_max = { cx + 1.0f, h + 0.204f, cz + 1.0f };
+
+            hit = ray_box(ray2, tile_min, tile_max, &t, &axis);
+            if(hit != 0)
+                printf("touche=%d t=%f axe=%d\n", hit, t, axis);
+        }
+    }
+    
+
 
     zoom_camera(&state->render.camera, &state->mouse);    
 }
