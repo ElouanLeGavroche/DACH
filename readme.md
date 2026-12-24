@@ -26,6 +26,8 @@ N'eus ket ezhomm ken da staliañ al levridioù; lakaet int er raktres dija.
 - **Kompilañ** : make
 - **Kompilañ ha lañsañ ar c'hoari** : make && ./out/DACH 
 - **Netaad** : make clean
+- **Kompliañ gant titouroù war ar memor** : make clean && make CFLAGS="-std=c17 -g -fsanitize=address,undefined"
+ASAN_OPTIONS=detect_leaks=0 ./out/DACH
 
 
 ## Commits

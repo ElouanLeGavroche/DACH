@@ -86,7 +86,10 @@ void update_logic_game(st_context *state)
 
             hit = ray_box(ray2, tile_min, tile_max, &t, &axis);
             if(hit != 0)
+            {
                 printf("touche=%d t=%f axe=%d\n", hit, t, axis);
+                printf("Info de la tuile type : %d pos : (%d;%d)\n", c->tiles[i].type, i % c->size_x, i /c->size_x);
+            }
         }
     }
     
