@@ -140,6 +140,7 @@ void update_render(st_stack stack, int depth, double dt)
     {
         update_render(stack, depth + 1, dt);
     }
+    glClear(GL_DEPTH_BUFFER_BIT); 
     stack.stack_context[depth]->update_render_context(&stack.stack_context[depth]->render, dt);
 }
 
