@@ -131,6 +131,10 @@ void framebuffer_size_callback(GLFWwindow *window, int width, int height){
 
 }
 
+void view_get_size(int *width, int *height){
+    glfwGetFramebufferSize(glfwGetCurrentContext(), width, height);
+}
+
 void view_clear(){
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 }
