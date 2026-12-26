@@ -94,10 +94,12 @@ void context_request(st_engine *engine_state){
         break;
     }
         
-
-    request->action = CONTEXT_ACTION_NONE;
-    request->target = C_NONE;
-
+    // Sécurité pour ne pas écrire un context qui n'existe plus
+    if(action != CONTEXT_ACTION_POP)
+    {
+        request->action = CONTEXT_ACTION_NONE;
+        request->target = C_NONE;
+    }
 }
 
 
