@@ -304,17 +304,6 @@ st_country* better_load_map(const char *path)
         country->tiles[get_indice(x, y, country)].height = z;
     }
 
-    /* Loop pour print le monde (debug)*/
-    for(i = country->min_x; i < country->size_x; i ++)
-    {
-        for(j = country->min_y; j < country->size_y; j ++)
-        {
-            printf("x : %d | y : %d | res : %d\n", i, j, country->tiles[get_indice(i, j, country)].type);
-        }
-        printf("\n");
-        
-    }
-
     /* Libération de la mémoire des éléments qui ne sont plus utiles*/
     json_object_put(root);
     return country;

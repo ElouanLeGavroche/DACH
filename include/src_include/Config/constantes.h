@@ -27,5 +27,6 @@ typedef enum e_result
 #define ENGINE_SPEED 60
 #define TIME_PER_TICK 1.0 / ENGINE_SPEED
 
-#define MAX_CONTEXT 3
+// Peux de chance que cela soit atteint
+#define MAX_CONTEXT 64
 #endif 

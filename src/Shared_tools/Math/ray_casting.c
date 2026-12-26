@@ -65,7 +65,6 @@ void ray_casting(tuple_int_duo size_window, st_mouse mouse, st_camera camera, st
     glm_vec3_normalize(res->direction);
 
     float t = camera.far_z;
-    printf("%f, %f\n", norm_mouse_pos.a, norm_mouse_pos.b);
 
 }
 

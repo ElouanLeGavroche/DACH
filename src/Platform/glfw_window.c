@@ -123,7 +123,7 @@ void framebuffer_size_callback(GLFWwindow *window, int width, int height){
             window_parametr->size_x = width;
             window_parametr->size_y = height;
 
-            camera->ratio = ((float)window_parametr->size_x / (float)window_parametr->size_y) * (4.0f / 3.0f);
+            camera->ratio = ((float)window_parametr->size_x / (float)window_parametr->size_y) ;
 
             gl_update_view_port(window_parametr->size_x, window_parametr->size_y);
         }

@@ -5,11 +5,11 @@
 #include "../../types.h"
 #include "../../../extern_lib/glad/glad.h"
 #include "../../../extern_lib/glfw/glfw3.h"
-#include "../../../extern_lib/json-c/json.h"
 
 
 #include "../Renderer/opengl_renderer.h"
 
+#include <json-c/json.h>
 #include <errno.h>
 #include <string.h>
 

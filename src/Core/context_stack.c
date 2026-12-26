@@ -86,7 +86,6 @@ int push_context(st_context *new_context, st_stack *stack)
         fprintf(stderr, "Le nouveau context n'est pas prêt à être pousser.\n");
         return RES_ERROR;
     }
-
     if(stack->level_of_depth == MAX_CONTEXT)
     {
         fprintf(stderr, "Erreur, limite de context atteint. Si vous voulez en mettre plus, modifier la valeur de MAX_CONTEXT.\n");
