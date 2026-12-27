@@ -53,8 +53,10 @@ int exit_context(st_stack *stack)
         if(stack->level_of_depth > 1)
         {
             int i;
-            for(i = 0; i < stack->level_of_depth; i ++) stack->stack_context[i] = stack->stack_context[i + 1];
+            for(i = 0; i < stack->level_of_depth - 1; i ++) stack->stack_context[i] = stack->stack_context[i + 1];
 
+            stack->stack_context[stack->level_of_depth - 1] = NULL;
+            
             free(stack->current_context);
             stack->current_context = NULL;
 
@@ -95,7 +97,7 @@ int push_context(st_context *new_context, st_stack *stack)
     {
         // Décalage des contextes
         int i;
-        for(i = stack->level_of_depth; i >= 0; i --) stack->stack_context[i + 1] = stack->stack_context[i];
+        for(i = stack->level_of_depth - 1; i >= 0; i --) stack->stack_context[i + 1] = stack->stack_context[i];
         stack->stack_context[0] = new_context;
         stack->current_context = new_context;
         
