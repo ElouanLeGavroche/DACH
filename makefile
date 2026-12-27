@@ -1,5 +1,5 @@
 CC=cc 
-CPPFLAGS := -Iinclude -Iextern_lib 
+CPPFLAGS := -Iinclude -Iextern_lib  -MMD -MP
 CFLAGS := -std=c17 -Wall -Wextra -Wshadow -g
 LDLIBS := -lglfw -ljson-c -lm -lX11 -lpthread -lXrandr -ldl
 INC=-I
@@ -36,6 +36,8 @@ MATH_TOOL=$(INCLUDE_TOOL)Math/
 
 #Lien vers certain .c externe comme GLAD
 EXTERN_INCLUDE=extern_lib/
+
+
 
 all: $(SAVE_EXEC)$(EXEC)
 
@@ -88,25 +90,26 @@ $(SAVE_EXEC)$(EXEC):\
 	$(CC) -o $@ $^ $(CPPFLAGS) $(CFLAGS) $(LDLIBS)
 
 
-
+-include $(shell find src extern_lib -name "*.d")
 #Netoyer les .o
 clean:
-	rm -rf $(SRC)*.o
-	rm -rf $(MODEL)*.o
-	rm -rf $(CONTROLLER)*.o
-	rm -rf $(VIEW)*.o
-	rm -rf $(TRANSFORM_TOOL)*.o
-	rm -rf $(CONTEXT_TOOL)*.o
-	rm -rf $(CONTEXT_CONTROLLER)*.o
-	rm -rf $(CONTEXT_MODEL)*.o
-	rm -rf $(CONTEXT_VIEW)*.o
-	rm -rf $(UNSIGNED_INT_LIST)*.o
-	rm -rf $(INT_LIST)*.o
-	rm -rf $(FLOAT_LIST)*.o
-	rm -rf $(LOAD_TOOLS)*.o
-	rm -rf $(EXTERN_INCLUDE)glad/*.o
-	rm -rf $(CORE)*.o 
-	rm -rf $(PLATFORM)*.o 
-	rm -rf $(RENDERER)*.o
+	rm -rf $(SRC)*.o $(SRC)*.d
+	rm -rf $(MODEL)*.o $(MODEL)*.d
+	rm -rf $(CONTROLLER)*.o $(CONTROLLER)*.d
+	rm -rf $(VIEW)*.o $(VIEW)*.d
+	rm -rf $(TRANSFORM_TOOL)*.o $(TRANSFORM_TOOL)*.d
+	rm -rf $(CONTEXT_TOOL)*.o $(CONTEXT_TOOL)*.d
+	rm -rf $(CONTEXT_CONTROLLER)*.o $(CONTEXT_CONTROLLER)*.d
+	rm -rf $(CONTEXT_MODEL)*.o $(CONTEXT_MODEL)*.d
+	rm -rf $(CONTEXT_VIEW)*.o $(CONTEXT_VIEW)*.d
+	rm -rf $(UNSIGNED_INT_LIST)*.o $(UNSIGNED_INT_LIST)*.d
+	rm -rf $(INT_LIST)*.o $(INT_LIST)*.d
+	rm -rf $(FLOAT_LIST)*.o $(FLOAT_LIST)*.d
+	rm -rf $(LOAD_TOOLS)*.o $(LOAD_TOOLS)*.d
+	rm -rf $(EXTERN_INCLUDE)glad/*.o $(EXTERN_INCLUDE)glad/*.d
+	rm -rf $(CORE)*.o $(CORE)*.d
+	rm -rf $(PLATFORM)*.o $(PLATFORM)*.d
+	rm -rf $(RENDERER)*.o $(RENDERER)*.d
 	rm -rf *.o
+	rm -rf *.d
 	rm -rf out/DACH

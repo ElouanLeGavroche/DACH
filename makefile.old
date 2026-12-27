@@ -33,59 +33,59 @@ all: $(SAVE_EXEC)$(EXEC)
 
 #Création de l'executable
 $(SAVE_EXEC)$(EXEC):\
-	$(SRC)main.o\
+	$(SRC)main.d\
 	\
-	$(EXTERN_INCLUDE)glad/glad.o\
+	$(EXTERN_INCLUDE)glad/glad.d\
 	\
-	$(TRANSFORM_TOOL)colors.o\
-	$(CONTEXT_TOOL)stack.o\
+	$(TRANSFORM_TOOL)colors.d\
+	$(CONTEXT_TOOL)stack.d\
 	\
-	$(LOAD_TOOLS)load_shader.o\
-	$(LOAD_TOOLS)load_obj_format.o\
-	$(LOAD_TOOLS)load_image.o\
-	$(LOAD_TOOLS)load_map.o\
+	$(LOAD_TOOLS)load_shader.d\
+	$(LOAD_TOOLS)load_obj_format.d\
+	$(LOAD_TOOLS)load_image.d\
+	$(LOAD_TOOLS)load_map.d\
 	\
-	$(CONTROLLER)controller_init.o\
-	$(MODEL)model_init.o\
-	$(VIEW)view_init.o\
+	$(CONTROLLER)controller_init.d\
+	$(MODEL)model_init.d\
+	$(VIEW)view_init.d\
 	\
-	$(CONTROLLER)controller_mainloop.o\
-	$(CONTROLLER)callback_controller.o\
-	$(CONTROLLER)controller_input.o\
-	$(CONTROLLER)controller_init_context.o\
-	$(CONTROLLER)controller_camera.o\
+	$(CONTROLLER)controller_mainloop.d\
+	$(CONTROLLER)callback_controller.d\
+	$(CONTROLLER)controller_input.d\
+	$(CONTROLLER)controller_init_context.d\
+	$(CONTROLLER)controller_camera.d\
 	\
-	$(MODEL)model_mainloop.o\
-	$(MODEL)model_group_context.o\
-	$(MODEL)model_camera.o\
+	$(MODEL)model_mainloop.d\
+	$(MODEL)model_group_context.d\
+	$(MODEL)model_camera.d\
 	\
-	$(VIEW)view_render_loop.o\
+	$(VIEW)view_render_loop.d\
 	\
-	$(CONTEXT_CONTROLLER)controller_main_menu_context.o\
-	$(CONTEXT_MODEL)model_main_menu_context.o\
-	$(CONTEXT_VIEW)view_main_menu_context.o\
+	$(CONTEXT_CONTROLLER)controller_main_menu_context.d\
+	$(CONTEXT_MODEL)model_main_menu_context.d\
+	$(CONTEXT_VIEW)view_main_menu_context.d\
 	\
-	$(CONTEXT_CONTROLLER)controller_game_context.o\
-	$(CONTEXT_MODEL)model_game_context.o\
-	$(CONTEXT_VIEW)view_game_context.o
+	$(CONTEXT_CONTROLLER)controller_game_context.d\
+	$(CONTEXT_MODEL)model_game_context.d\
+	$(CONTEXT_VIEW)view_game_context.d
 	$(CC) -o $@ $^ $(CFLAG)
 
 
 
-#Netoyer les .o
+#Netoyer les .d
 clean:
-	rm -rf $(SRC)*.o
-	rm -rf $(MODEL)*.o
-	rm -rf $(CONTROLLER)*.o
-	rm -rf $(VIEW)*.o
-	rm -rf $(TRANSFORM_TOOL)*.o
-	rm -rf $(CONTEXT_TOOL)*.o
-	rm -rf $(CONTEXT_CONTROLLER)*.o
-	rm -rf $(CONTEXT_MODEL)*.o
-	rm -rf $(CONTEXT_VIEW)*.o
-	rm -rf $(UNSIGNED_INT_LIST)*.o
-	rm -rf $(INT_LIST)*.o
-	rm -rf $(FLOAT_LIST)*.o
-	rm -rf $(LOAD_TOOLS)*.o
-	rm -rf $(EXTERN_INCLUDE)glad/*.o
-	rm -rf *.o
+	rm -rf $(SRC)*.d
+	rm -rf $(MODEL)*.d
+	rm -rf $(CONTROLLER)*.d
+	rm -rf $(VIEW)*.d
+	rm -rf $(TRANSFORM_TOOL)*.d
+	rm -rf $(CONTEXT_TOOL)*.d
+	rm -rf $(CONTEXT_CONTROLLER)*.d
+	rm -rf $(CONTEXT_MODEL)*.d
+	rm -rf $(CONTEXT_VIEW)*.d
+	rm -rf $(UNSIGNED_INT_LIST)*.d
+	rm -rf $(INT_LIST)*.d
+	rm -rf $(FLOAT_LIST)*.d
+	rm -rf $(LOAD_TOOLS)*.d
+	rm -rf $(EXTERN_INCLUDE)glad/*.d
+	rm -rf *.d
