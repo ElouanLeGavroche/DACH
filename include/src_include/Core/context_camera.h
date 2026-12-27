@@ -28,10 +28,13 @@ void set_rotation(st_camera *camera, float rotation);
 void set_pos(st_camera *camera, vec3 pos);
 void set_front(st_camera *camera, vec3 front);
 void set_up(st_camera *camera, vec3 up);
+void set_zoom(st_camera * camera, float value);
+void set_default_zoom(st_camera *camera);
 
 /* Méthode publique (accessible en dehors de controller, model de camera)*/
 void look(st_camera *camera);
 void camera_speed(st_camera *camera, float delta_time);
 void update_ortho(st_camera *camera);
+
 
 #endif

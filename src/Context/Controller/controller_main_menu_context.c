@@ -36,7 +36,7 @@ int init_menu(st_context *state)
 
     // Charger les textures
     st_texture *grass_texture = new_texture("ressources/images/grass_test.jpg");
-    st_texture *background_plane_text = new_texture("ressources/images/main_menu_bg.jpg");
+    st_texture *background_plane_text = new_texture("ressources/images/image.png");
 
     // Creation du groupe
     res = add_group(&state->render, RENDER_GROUP_MESH, MAIN_GROUP);

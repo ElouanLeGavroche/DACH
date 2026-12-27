@@ -200,3 +200,21 @@ void update_ortho(st_camera *camera)
         camera->projection
     );
 }
+
+void set_default_zoom(st_camera *camera)
+{
+    camera->ortho_size = DEFAULT_ZOOM;
+}
+
+void set_zoom(st_camera * camera, float value)
+{
+
+    if(camera->ortho_size >= MAX_ZOOM && camera->ortho_size <= MIN_ZOOM)
+        camera->ortho_size -= value;
+    if(camera->ortho_size <= MAX_ZOOM)
+        camera->ortho_size = MAX_ZOOM;
+    if(camera->ortho_size >= MIN_ZOOM)
+        camera->ortho_size = MIN_ZOOM;
+
+    
+}

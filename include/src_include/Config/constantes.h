@@ -29,4 +29,8 @@ typedef enum e_result
 
 // Peux de chance que cela soit atteint
 #define MAX_CONTEXT 64
+
+#define MAX_ZOOM 2.0f
+#define MIN_ZOOM 30.0f
+#define DEFAULT_ZOOM 25.0f
 #endif 

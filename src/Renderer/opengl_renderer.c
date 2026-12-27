@@ -63,7 +63,7 @@ st_mesh init_a_2d_plane(float x, float y, float size_x, float size_y)
     unsigned int VAO, VBO, EBO;
 
     float vertices[] = {
-        x,  y, 0.0f,                   1.0f, 0.0f, 0.0f,   1.0f, 1.0f,
+        x,  y, 0.0f,                   0.0f, 1.0f, 0.0f,   1.0f, 1.0f,
         x, y + size_y, 0.0f,           0.0f, 1.0f, 0.0f,   1.0f, 0.0f,
         x + size_x, y + size_y, 0.0f,   0.0f, 0.0f, 1.0f,   0.0f, 0.0f,
         x + size_x,  y, 0.0f,           1.0f, 1.0f, 0.0f,   0.0f, 1.0f 

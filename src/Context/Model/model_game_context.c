@@ -148,13 +148,7 @@ void zoom_camera(st_camera *camera, st_mouse *mouse)
     // Gestion du zoom
     if(mouse->active_scroll_y == true)
     {
-        if(camera->ortho_size >= 3.0f && camera->ortho_size <= 25.0f)
-            camera->ortho_size -= mouse->scroll_y;
-        if(camera->ortho_size <= 3.0f)
-            camera->ortho_size = 3.0f;
-        if(camera->ortho_size >= 25.0f)
-            camera->ortho_size = 25.0f;
-
+        set_zoom(camera, mouse->scroll_y);
     }
     mouse->active_scroll_y = false;
 }
