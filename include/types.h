@@ -88,6 +88,13 @@ typedef struct
 
 }st_mouse;
 
+// Structure pour la taille et le frame rate du contexte OpenGL
+typedef struct {
+    int size_x;
+    int size_y;
+
+    float frame_rate;
+}st_loaded_windows_data;
 
 /**
  * @brief Structure qui contient les informations de la caméra
@@ -288,13 +295,6 @@ typedef struct
     
 }vt_context_tool;
 
-// Structure pour la taille et le frame rate du contexte OpenGL
-typedef struct {
-    int size_x;
-    int size_y;
-
-    float frame_rate;
-}st_loaded_windows_data;
 
 typedef st_context *(*dict_register)(void);
 

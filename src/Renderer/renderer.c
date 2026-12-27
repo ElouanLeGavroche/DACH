@@ -85,4 +85,5 @@ void render_context(st_render_data *render, double time)
             break;
         }
     }
+    separate_render_between_two_context();
 }

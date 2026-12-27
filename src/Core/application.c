@@ -109,7 +109,7 @@ void mainloop(st_engine *engine_state){
         // Logique //
         update_logique(engine_state->stack_context, 0, engine_state->dt_time);
         // Rendu //
-        update_render(engine_state->stack_context, 0, engine_state->dt_time);
+        update_render(engine_state->stack_context, 0, engine_state->dt_time, engine_state->window);
 
         /* on va regarder s'il y a eu des requête fait pour les contextes */
         context_request(engine_state);
@@ -134,13 +134,17 @@ void update_logique(st_stack stack, int depth, double dt)
 
 }
 
-void update_render(st_stack stack, int depth, double dt)
+void update_render(st_stack stack, int depth, double dt, st_loaded_windows_data window)
 {
+
+    st_camera *camera = &stack.stack_context[depth]->render.camera;
+    camera->ratio = (float)window.size_x / (float)window.size_y;
+
     if(stack.stack_context[depth]->politicy.render_bellow == true && depth + 1 < stack.level_of_depth)
     {
-        update_render(stack, depth + 1, dt);
+        update_render(stack, depth + 1, dt, window);
     }
-    glClear(GL_DEPTH_BUFFER_BIT); 
+    
     stack.stack_context[depth]->update_render_context(&stack.stack_context[depth]->render, dt);
 }
 

@@ -42,9 +42,6 @@ void ray_casting(tuple_int_duo size_window, st_mouse mouse, st_camera camera, st
     /* Valeur normaliser du point que vise la caméra */
     mat4 pointed_by_camera;
     glm_mat4_identity(pointed_by_camera);
-    
-    vec3 ray_orgin;
-    vec3 ray_direction;
 
     /* Multiplier les deux matrices pour savoir où vont-elles*/
     glm_mat4_mul(camera.projection, camera.view, pointed_by_camera);
