@@ -194,6 +194,7 @@ st_context* create_game_context()
     game_state->render.groups = NULL;
     game_state->render.nb_groups = 0;
     game_state->render.nb_total_groups = 0;
+    game_state->render.active = true;
 
     game_state->request.action = CONTEXT_ACTION_NONE;
     game_state->request.target = C_NONE;

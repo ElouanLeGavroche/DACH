@@ -73,14 +73,29 @@ void render_context(st_render_data *render, double time)
             unsigned int transfrom_loc = glGetUniformLocation(obj->material->shader->shader, "transform");;
             glUniformMatrix4fv(transfrom_loc, 1, GL_FALSE, *model);
 
-            /* envoie de la surbrillance */
-            unsigned int pos_x = glGetUniformLocation(obj->material->shader->shader, "x");
-            unsigned int pos_y = glGetUniformLocation(obj->material->shader->shader, "y");
+            if(render->active == true)
+            {
+                /* envoie de la surbrillance */
+                unsigned int pos_x = glGetUniformLocation(obj->material->shader->shader, "x");
+                unsigned int pos_y = glGetUniformLocation(obj->material->shader->shader, "y");
 
-            printf("%f %f\n", render->x, render->y);
-            glUniform1f(pos_x, render->x);
-            glUniform1f(pos_y, render->y); 
-
+                if((render->prec == render->actuel || render->prec == -1))
+                {
+                    if(render->value < 0.2f)
+                        render->value += 0.02;
+                    
+                        unsigned int value = glGetUniformLocation(obj->material->shader->shader, "value");
+                    glUniform1f(value, render->value);
+                }
+                else
+                {
+                    render->value = 0.0f;
+                    render->prec = render->actuel;
+                }
+                glUniform1f(pos_x, render->x);
+                glUniform1f(pos_y, render->y); 
+            }
+            
             // Lié le VAO
             glBindVertexArray(obj->mesh->VAO);
             

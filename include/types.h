@@ -157,6 +157,8 @@ typedef enum e_dir{
  * @param active si le groupe à des élément interactif
  * @param x position x de l'élément actif séléctionner
  * @param y position y de l'élément actif séléctionner
+ * @param actuel
+ * @param prec permet de savoir si au dernier tick, c'était déjà le même élément séléctionner
  */
 typedef struct st_render_data{
 
@@ -169,6 +171,10 @@ typedef struct st_render_data{
     bool active;
     float x;
     float y;
+
+    float value;
+    int actuel;
+    int prec;
 
 }st_render_data;
 

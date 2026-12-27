@@ -93,6 +93,8 @@ void update_logic_game(st_context *state)
                 // On enregistre dans le render la position du blocs séléctionner
                 state->render.x = cx;
                 state->render.y = cz;
+
+                state->render.actuel = i;
             }
  
         }
