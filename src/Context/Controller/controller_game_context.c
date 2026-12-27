@@ -153,7 +153,7 @@ int create_render_world(st_context *state, st_parsed_country *country)
             create_an_instance(world_size, world_tile, instenced_data);
 
             // Initialisation du monde
-            create_an_instance_GPU(instenced_data, world_tile, world_size);
+            create_an_instance_GPU(instenced_data, world_tile, world_size, tile->VAO);
 
             // On attribue la valeur tampon à la structure
             st_instanced_mesh_group *instaced_group = (st_instanced_mesh_group *)world_group->data;

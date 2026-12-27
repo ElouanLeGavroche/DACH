@@ -140,12 +140,6 @@ void destroy_render_data(st_render_data *render)
 
                 references_object_test(object);
                 
-                free(object->material);
-                object->material = NULL;
-
-                free(object->mesh);
-                object->mesh = NULL;
-                
                 group->tables->remove_element(mesh_group, object->id);
             }
             
@@ -164,15 +158,11 @@ void destroy_render_data(st_render_data *render)
             
             // On récupère les data avec le type mesh groupe
             instanced_mesh_group = group->data;
+
             references_object_test(instanced_mesh_group->shared_render_object);
-            
-            free(instanced_mesh_group->shared_render_object->material);
-            free(instanced_mesh_group->shared_render_object->mesh);
-            
             free(instanced_mesh_group->shared_render_object);
             
             gl_delete_instanced_mesh(&instanced_mesh_group->st_instanced);
-
             free(instanced_mesh_group->st_instanced.cpu_data);
             
             break;
@@ -213,7 +203,7 @@ void references_object_test(st_render_object *object)
     if(object->mesh->nb_occurences == 0)
     {
         gl_delete_mesh(object);
-        object->mesh->index_count = 0;
+        free(object->mesh);
         
     }
     // Si c'est le dernier object à avoir l'occurence d'une texture alors c'est lui qui le supprime
@@ -228,4 +218,8 @@ void references_object_test(st_render_object *object)
         gl_delete_shader(object->material->shader->shader);
         free(object->material->shader);
     }
+
+    free(object->material);
+    object->material = NULL;
+
 }

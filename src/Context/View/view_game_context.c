@@ -17,10 +17,12 @@ void init_render_game(st_render_data *render)
     data->camera = &render->camera; 
 }
 
-void create_an_instance_GPU(st_instanced *instance, mat4 *model, int amount)
+void create_an_instance_GPU(st_instanced *instance, mat4 *model, int amount, unsigned int vao)
 {
     int i;
     unsigned int instance_vbo;
+
+    glBindVertexArray(vao);
     glGenBuffers(1, &instance_vbo);
     glBindBuffer(GL_ARRAY_BUFFER, instance_vbo);
     glBufferData(GL_ARRAY_BUFFER, amount * sizeof(mat4), &model[0], GL_STATIC_DRAW);
