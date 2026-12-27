@@ -5,13 +5,19 @@ void context_request(st_engine *engine_state){
     // Et donc de recharger les éléments qui lui y étais associé
     int res = RES_DONE;
     st_context_request *request = &engine_state->stack_context.current_context->request;
-    int action = request->action;
     
-    switch (action)
+    // Action local pour ne pas avoir à toucher à la mémoire d'une structure qui peut-être effacer à la fin du switch
+    int l_action = request->action;
+    int l_target = request->target;
+
+    request->action = CONTEXT_ACTION_NONE;
+    request->target = C_NONE;
+    
+    switch (l_action)
     {
     case CONTEXT_ACTION_PUSH:
         st_context *new_state;
-        new_state = engine_state->all_contexts[request->target](); 
+        new_state = engine_state->all_contexts[l_target](); 
 
         res = engine_state->context_tool.create_context(new_state);
         if(res == RES_ERROR)
@@ -67,7 +73,7 @@ void context_request(st_engine *engine_state){
 
     case CONTEXT_ACTION_REPLACE:
         st_context *replace_state;
-        replace_state = engine_state->all_contexts[request->target](); 
+        replace_state = engine_state->all_contexts[l_target](); 
 
         res = engine_state->context_tool.create_context(replace_state);
         if(res == RES_ERROR)
@@ -92,13 +98,6 @@ void context_request(st_engine *engine_state){
 
     default:
         break;
-    }
-        
-    // Sécurité pour ne pas écrire un context qui n'existe plus
-    if(action != CONTEXT_ACTION_POP)
-    {
-        request->action = CONTEXT_ACTION_NONE;
-        request->target = C_NONE;
     }
 }
 
