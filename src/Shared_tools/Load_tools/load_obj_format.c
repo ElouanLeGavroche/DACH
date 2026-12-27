@@ -184,7 +184,7 @@ int parse_vertext(char line[], st_mesh_data *tile, int i_v)
         fprintf(stderr, "Attention, il n'y a %d élément dans la ligne du vert, comportement indéfini\n", i);
         fprintf(stderr, "autoriser : \nTriangles : 8 \nCarrés 9\n");
         fprintf(stderr, "Ce message s'adresse au développeur, merci de demander à Paotr Neñvel de te donner la programme qui permet de "
-                        "passer du format .dbj au .dbj personnaliser du projet.\n");
+                        "passer du format .obj au .obj personnaliser du projet.\n");
         
         return RES_ERROR;
     }
@@ -221,7 +221,7 @@ int parse_face(char line[], st_mesh_data *tile, int i_f)
         fprintf(stderr, "Attention, il n'y a %d élément dans les indices des faces, comportement indéfini\n", i);
         fprintf(stderr, "autoriser : \nTriangles : 2 \nCarrés 3\n");
         fprintf(stderr, "Ce message s'adresse au développeur, merci de demander à Paotr Neñvel de te donner la programme qui permet de "
-                        "passer du format .dbj au .dbj personnaliser du projet.\n");
+                        "passer du format .obj au .obj personnaliser du projet.\n");
         
         return RES_ERROR;
     }
