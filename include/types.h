@@ -150,11 +150,13 @@ typedef enum e_dir{
 
 /**
  * @brief Structure qui stock les informations de rendu du context
- * @param VAOs Liste des sommets
- * @param VBOs Liste Buffer
- * @param EBOs Liste Buffer
- * @param shader_programs Liste des programe shaders
- * @param camera structure de données de la camera
+ * @param groups les groups du rendu
+ * @param nb_groups nombre de groupe du rendu
+ * @param nb_total_groups
+ * @param camera la caméra de ce rendu
+ * @param active si le groupe à des élément interactif
+ * @param x position x de l'élément actif séléctionner
+ * @param y position y de l'élément actif séléctionner
  */
 typedef struct st_render_data{
 
@@ -163,6 +165,10 @@ typedef struct st_render_data{
     int nb_total_groups;
 
     st_camera camera;
+
+    bool active;
+    float x;
+    float y;
 
 }st_render_data;
 

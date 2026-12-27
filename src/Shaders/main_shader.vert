@@ -12,6 +12,9 @@ uniform mat4 view;
 uniform mat4 projection;
 uniform mat4 transform;
 
+uniform float x;
+uniform float y;
+
 out vec3 our_color;             // Nous définirons la couleur dans cette variable
 out vec2 text_coord;
 
@@ -19,8 +22,17 @@ out vec2 text_coord;
 void main()
 {
     mat4 model = mat4(mod_col0, mod_col1, mod_col2, mod_col3);
-    gl_Position =  projection * view * model * transform * vec4(a_pos , 1.0);
+    if(x == mod_col3.x && y == mod_col3.z)
+    {
+        
+        gl_Position =  projection * view * model * transform * vec4(a_pos * 0.5, 1.0);
+    }
+    else
+    {
+        gl_Position =  projection * view * model * transform * vec4(a_pos * 1, 1.0);
+    }
 
     our_color = a_color;
     text_coord = a_tex_coord;
+
 }

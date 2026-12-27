@@ -88,9 +88,15 @@ void update_logic_game(st_context *state)
             if(hit != 0)
             {
                 printf("touche=%d t=%f axe=%d\n", hit, t, axis);
-                printf("Info de la tuile type : %d pos : (%d;%d)\n", c->tiles[i].type, i % c->size_x, i /c->size_x);
+                printf("Info de la tuile type : %d pos : (%d;%d)\n", c->tiles[i].type, cx, cz);
+
+                // On enregistre dans le render la position du blocs séléctionner
+                state->render.x = cx;
+                state->render.y = cz;
             }
+ 
         }
+
     }
     
 
