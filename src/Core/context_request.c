@@ -61,6 +61,7 @@ void context_request(st_engine *engine_state){
         {
             destroy_render_data(&engine_state->stack_context.current_context->render);
             res = engine_state->context_tool.exit_context(&engine_state->stack_context);
+            engine_state->stack_context.current_context.
             
             if(res != RES_DONE)
             {

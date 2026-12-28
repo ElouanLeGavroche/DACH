@@ -115,7 +115,7 @@ void framebuffer_size_callback(GLFWwindow *window, int width, int height){
     if(data != NULL)
     {
         
-        if(data->window != NULL && data->camera != NULL)
+        if(data->window != NULL)
         {
             st_loaded_windows_data *window_parametr = data->window;
             st_camera *camera = data->camera;
@@ -123,17 +123,12 @@ void framebuffer_size_callback(GLFWwindow *window, int width, int height){
             window_parametr->size_x = width;
             window_parametr->size_y = height;
 
-            camera->ratio = ((float)window_parametr->size_x / (float)window_parametr->size_y) ;
-
             gl_update_view_port(window_parametr->size_x, window_parametr->size_y);
         }
     }
-
 }
 
-void view_get_size(int *width, int *height){
-    glfwGetFramebufferSize(glfwGetCurrentContext(), width, height);
-}
+void link_camera_with_user_pointer(GLFWwindow *window)
 
 void view_clear(){
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
