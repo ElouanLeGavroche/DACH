@@ -25,6 +25,6 @@ void mainloop(st_engine *engine_state);
 
 void update_logique(st_stack stack, int depth, double dt);
 void update_render(st_stack stack, int depth, double dt, st_loaded_windows_data window);
-int update_context(st_engine *engine);
+void update_context(st_engine *engine);
 
 #endif

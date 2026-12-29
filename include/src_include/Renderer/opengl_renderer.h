@@ -25,7 +25,6 @@ void gl_delete_shader(unsigned int id);
 void gl_finish();
 
 void gl_update_view_port(int width, int height);
-void separate_render_between_two_context();
 
 
 #endif

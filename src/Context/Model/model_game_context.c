@@ -63,7 +63,6 @@ void update_logic_game(st_context *state)
     ray_casting((tuple_int_duo){state->width, state->height}, state->mouse, state->render.camera, &ray2);
     
     int i;
-    int x, y;
     
     float t = 0.0f;
     int axis = -1;
@@ -88,7 +87,7 @@ void update_logic_game(st_context *state)
             if(hit != 0)
             {
                 printf("touche=%d t=%f axe=%d\n", hit, t, axis);
-                printf("Info de la tuile type : %d pos : (%d;%d)\n", c->tiles[i].type, cx, cz);
+                printf("Info de la tuile type : %d pos : (%f;%f)\n", c->tiles[i].type, cx, cz);
 
                 // On enregistre dans le render la position du blocs séléctionner
                 state->render.x = cx;

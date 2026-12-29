@@ -82,9 +82,10 @@ void render_context(st_render_data *render, double time)
                 if((render->prec == render->actuel || render->prec == -1))
                 {
                     if(render->value < 0.2f)
+                    {
                         render->value += 0.02;
-                    
-                        unsigned int value = glGetUniformLocation(obj->material->shader->shader, "value");
+                    }
+                    unsigned int value = glGetUniformLocation(obj->material->shader->shader, "value");
                     glUniform1f(value, render->value);
                 }
                 else
@@ -108,5 +109,5 @@ void render_context(st_render_data *render, double time)
             break;
         }
     }
-    separate_render_between_two_context();
+    glClear(GL_DEPTH_BUFFER_BIT); 
 }

@@ -6,11 +6,6 @@ void init_opengl()
     glEnable(GL_DEPTH_TEST);
 }
 
-void separate_render_between_two_context()
-{
-    glClear(GL_DEPTH_BUFFER_BIT); 
-}
-
 /**
  * @brief Cette fonction va me servir à initialiser les différent éléments graphique de la page
  */

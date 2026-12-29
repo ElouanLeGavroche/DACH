@@ -1,5 +1,11 @@
 #include "../../include/src_include/Platform/glfw_window.h"
 
+static void error_callback(int code, const char *description)
+{
+    fprintf(stderr, "GLFW %d : %s\n", code, description);
+}
+
+
 int init_window(st_window_user_data *user_data, st_loaded_windows_data *window_data)
 {
     // Charger les informations de la fenêtre dans le Json
@@ -63,20 +69,16 @@ int init_window(st_window_user_data *user_data, st_loaded_windows_data *window_d
         size_y_value = SCREEN_HEIGHT_DEFAULT;
         frame_rate_value = SCREEN_FRAME_RATE_DEFAUL;
     }
-    // Allocation des informations de la fenêtre
-    global_window = malloc(sizeof(st_loaded_windows_data));
-    if(!global_window)
-    {
-        fprintf(stderr, "Allocation échouer : %s\n", strerror(errno));
-        return RES_FAILED_MALLOC;
-    }
 
-    global_window->size_x = size_x_value;
-    global_window->size_y = size_y_value;
-    global_window->frame_rate = frame_rate_value;
+
+    window_data->size_x = size_x_value;
+    window_data->size_y = size_y_value;
+    window_data->frame_rate = frame_rate_value;
     
-    window_data = global_window;
+    user_data->window = window_data;
 
+    glfwSetErrorCallback(error_callback);
+    
     // Initialiser les informations récupéré
     if (!glfwInit())
         return RES_ERROR;
@@ -89,6 +91,8 @@ int init_window(st_window_user_data *user_data, st_loaded_windows_data *window_d
     if (!window)
     {
         glfwTerminate();
+        fprintf(stderr, "Erreur lors de la création de la fenêtre avec glfwCreateWindow.\nData de la fenêtre : \nx : %d\ny : %d\n", window_data->size_x, window_data->size_y);
+
         return RES_ERROR;
     }
     /* Make the window's context current */
@@ -118,7 +122,6 @@ void framebuffer_size_callback(GLFWwindow *window, int width, int height){
         if(data->window != NULL)
         {
             st_loaded_windows_data *window_parametr = data->window;
-            st_camera *camera = data->camera;
 
             window_parametr->size_x = width;
             window_parametr->size_y = height;
@@ -128,7 +131,20 @@ void framebuffer_size_callback(GLFWwindow *window, int width, int height){
     }
 }
 
-void link_camera_with_user_pointer(GLFWwindow *window)
+void link_camera_with_user_pointer(st_camera *camera)
+{
+    GLFWwindow *window = glfwGetCurrentContext();
+
+    if(camera == NULL)
+    {
+        fprintf(stderr, "Le pointeur de la caméra est null.\n");
+    }
+    else
+    {
+        st_window_user_data *data = glfwGetWindowUserPointer(window);
+        data->camera = camera;
+    }
+}
 
 void view_clear(){
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);

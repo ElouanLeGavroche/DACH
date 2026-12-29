@@ -6,6 +6,7 @@
 
 #include "../Platform/glfw_input.h"
 #include "../Platform/glfw_mouse.h"
+#include "../Platform/glfw_window.h"
 
 #include "../Config/constantes.h"
 #include "../../types.h"

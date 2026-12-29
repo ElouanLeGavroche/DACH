@@ -9,7 +9,7 @@ int init_application(){
         .camera = NULL,
         .input = NULL,
         .mouse = NULL,
-        .window = &engine_state.window  
+        .window = NULL
     };
 
     // Initialisation des premières variables du moteur
@@ -19,10 +19,10 @@ int init_application(){
 
     if(init_window(&user_data, &engine_state.window) != RES_DONE)
     {
-        fprintf(stderr, "Erreur lors du chargerment de la fenêtre.\n");
+        fprintf(stderr, "Erreur lors du chargement de la fenêtre.\n");
         return RES_ERROR;
     }
-    
+
     if(link_context_tools_with_engine(&engine_state.context_tool) != RES_DONE)
     {
         fprintf(stderr, "Erreur lors du linkage avec les outils de context");
@@ -151,7 +151,7 @@ void update_render(st_stack stack, int depth, double dt, st_loaded_windows_data 
 /**
  * @brief Permet de mettre à jour les dimension du context en x et en y
  */
-int update_context(st_engine *engine)
+void update_context(st_engine *engine)
 {
     int width = get_width_window_size(engine->window);
     int height = get_height_window_size(engine->window);
