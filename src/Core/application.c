@@ -158,3 +158,11 @@ void update_context(st_engine *engine)
     engine->context_tool.update_resolution_context(engine->stack_context.current_context, width, height);
 
 }
+
+/*
+ * @brief permet d'aller chercher les inputs dans chaque context
+*/
+void handle_input(st_input *input, st_stack stack, int depth)
+{
+    if(stack.stack_context[depth]->politicy.input_bellow == true && dept + 1 < stack.level_of_depth)
+}
