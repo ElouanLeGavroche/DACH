@@ -9,6 +9,6 @@
 
 void scroll_callback(GLFWwindow* window, double xoffset, double yoffset);
 void cursor_position_callback(GLFWwindow* window, double xpos, double ypos);
-void link_mouse(st_context *state);
+void link_mouse(st_mouse *mouse);
 
 #endif

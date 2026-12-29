@@ -22,7 +22,6 @@ void view_close_window();
 int window_should_close();
 int get_width_window_size(st_loaded_windows_data window);
 int get_height_window_size(st_loaded_windows_data window);
-void link_camera_with_user_pointer(st_camera *camera);
 
 
 #endif

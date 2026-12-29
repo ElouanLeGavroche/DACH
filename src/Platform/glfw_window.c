@@ -131,20 +131,6 @@ void framebuffer_size_callback(GLFWwindow *window, int width, int height){
     }
 }
 
-void link_camera_with_user_pointer(st_camera *camera)
-{
-    GLFWwindow *window = glfwGetCurrentContext();
-
-    if(camera == NULL)
-    {
-        fprintf(stderr, "Le pointeur de la caméra est null.\n");
-    }
-    else
-    {
-        st_window_user_data *data = glfwGetWindowUserPointer(window);
-        data->camera = camera;
-    }
-}
 
 void view_clear(){
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);

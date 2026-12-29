@@ -62,9 +62,9 @@ int init_menu(st_context *state)
 }
 
 
-void controller_update_logic_main_menu(st_context *state)
+void controller_update_logic_main_menu(st_context *state, st_mouse *mouse, st_input *input)
 {
-    update_logic_main_menu(state);
+    update_logic_main_menu(state, mouse, input);
 }
 
 void controller_update_render_main_menu(st_render_data *render, double time)

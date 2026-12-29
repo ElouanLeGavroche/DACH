@@ -54,6 +54,14 @@ typedef enum e_key
     KEY_NUM
 }e_key;
 
+
+typedef enum e_click
+{
+    NONE_CLICK,
+    RIGHT_CLICK,
+    LEFT_CLICK
+}e_click;
+
 typedef enum e_mouse
 {
     MOUSE_SCROLL_Y,
@@ -85,6 +93,11 @@ typedef struct
 
     double pos_x;
     double pos_y;
+
+    double last_clicker_pos_x;
+    double last_clicker_pos_y;
+
+    int click_code;
 
 }st_mouse;
 
@@ -250,7 +263,7 @@ typedef struct st_context
     // L'initialiseur connait tout
     int (*init_state)(st_context *state);
     // La logique ne connaitra que les model
-    void (*update_logic_context)(st_context *state);
+    void (*update_logic_context)(st_context *state, st_mouse *mouse, st_input *input);
     // Le rendu ne connait que les données liée au rendu
     void (*update_render_context)(st_render_data *render, double time);
 
@@ -341,6 +354,9 @@ typedef struct st_engine
     dict_register all_contexts[C_NUM];
 
     double dt_time;
+
+    st_mouse mouse;
+    st_input input;
     
 } st_engine;
 

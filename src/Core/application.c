@@ -58,9 +58,9 @@ int init_application(){
         return RES_ERROR;
     }
 
-    link_input(engine_state.stack_context.current_context);
-    link_mouse(engine_state.stack_context.current_context);
-
+    
+    link_input(&engine_state.input);
+    link_mouse(&engine_state.mouse);
 
     mainloop(&engine_state);
 
@@ -107,7 +107,7 @@ void mainloop(st_engine *engine_state){
         update_context(engine_state);
 
         // Logique //
-        update_logique(engine_state->stack_context, 0, engine_state->dt_time);
+        update_logique(engine_state->stack_context, 0, engine_state->dt_time, &engine_state->mouse, &engine_state->input);
         // Rendu //
         update_render(engine_state->stack_context, 0, engine_state->dt_time, engine_state->window);
 
@@ -124,13 +124,13 @@ void mainloop(st_engine *engine_state){
     view_close_window();
 }
 
-void update_logique(st_stack stack, int depth, double dt)
+void update_logique(st_stack stack, int depth, double dt, st_mouse *mouse, st_input *input)
 {
     if(stack.stack_context[depth]->politicy.update_bellow == true && depth + 1 < stack.level_of_depth)
     {
-        update_logique(stack, depth + 1, dt);
+        update_logique(stack, depth + 1, dt, mouse, input);
     }
-    stack.stack_context[depth]->update_logic_context(stack.stack_context[depth]);
+    stack.stack_context[depth]->update_logic_context(stack.stack_context[depth], mouse, input);
 
 }
 

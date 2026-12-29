@@ -1,58 +1,58 @@
 #include "../../../include/src_include/Context/Model/model_game_context.h"
 
-void update_logic_game(st_context *state)
+void update_logic_game(st_context *state, st_mouse *mouse, st_input *input)
 {
 
     st_game_model *game_model = (st_game_model *)state->model;
     // Géré les inputs
-    if(state->inputs.release[KEY_DOWN] == true)
+    if(input->release[KEY_DOWN] == true)
     {
         state->request.target = C_BACK;
         state->request.action = CONTEXT_ACTION_POP;
 
-        state->inputs.release[KEY_DOWN] = false;
+        input->release[KEY_DOWN] = false;
     }
-    if(state->inputs.release[KEY_ESCAPE] == true)
+    if(input->release[KEY_ESCAPE] == true)
     {
         state->request.action = CONTEXT_ACTION_PUSH;
         state->request.target = C_PAUSE_MENU;
         
-        state->inputs.release[KEY_ESCAPE] = false; 
+        input->release[KEY_ESCAPE] = false; 
     }
-    if(state->inputs.release[KEY_ENTER] == true)
+    if(input->release[KEY_ENTER] == true)
     {
         state->request.action = CONTEXT_ACTION_REPLACE;
         state->request.target = C_GAME;
     }
 
     // Déplacement de la caméra
-    if(state->inputs.down[KEY_Z] || state->inputs.pressed[KEY_Z])
+    if(input->down[KEY_Z] || input->pressed[KEY_Z])
     {
         move_camera(&state->render.camera, UP);
     }
-    if(state->inputs.down[KEY_Q] || state->inputs.pressed[KEY_Q])
+    if(input->down[KEY_Q] || input->pressed[KEY_Q])
     {
         move_camera(&state->render.camera, LEFT);
     }
-    if(state->inputs.down[KEY_S] || state->inputs.pressed[KEY_S])
+    if(input->down[KEY_S] || input->pressed[KEY_S])
     {
         move_camera(&state->render.camera, DOWN);
     }
-    if(state->inputs.down[KEY_D] || state->inputs.pressed[KEY_D])
+    if(input->down[KEY_D] || input->pressed[KEY_D])
     {
         move_camera(&state->render.camera, RIGHT);
     }
-    if(state->inputs.release[KEY_A])
+    if(input->release[KEY_A])
     {
         //move_camera(&state->render.camera, ROTATE_L);
         state->render.camera.target = (state->render.camera.target <= 0.0f)? 45.0f + state->render.camera.target: state->render.camera.target;
-        state->inputs.release[KEY_A] = false;
+        input->release[KEY_A] = false;
     }
-    if(state->inputs.release[KEY_E])
+    if(input->release[KEY_E])
     {
         //move_camera(&state->render.camera, ROTATE_R);
         state->render.camera.target = (state->render.camera.target >= -0.0f)? -45.0f + state->render.camera.target: state->render.camera.target;
-        state->inputs.release[KEY_E] = false;
+        input->release[KEY_E] = false;
     }
     if(state->render.camera.target != 0.0f)
     {
@@ -60,7 +60,7 @@ void update_logic_game(st_context *state)
     }
 
     st_ray ray2 = {0};
-    ray_casting((tuple_int_duo){state->width, state->height}, state->mouse, state->render.camera, &ray2);
+    ray_casting((tuple_int_duo){state->width, state->height}, *mouse, state->render.camera, &ray2);
     
     int i;
     
@@ -95,14 +95,17 @@ void update_logic_game(st_context *state)
 
                 state->render.actuel = i;
             }
- 
+
+        }
+        else
+        {
+            state->render.x = -1;
+            state->render.y = -1;
         }
 
     }
-    
 
-
-    zoom_camera(&state->render.camera, &state->mouse);    
+    zoom_camera(&state->render.camera, mouse);    
 }
 
 

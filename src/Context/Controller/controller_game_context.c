@@ -47,9 +47,9 @@ int init_game(st_context *state)
     return RES_DONE;
 }
 
-void controller_update_logic_game(st_context *state)
+void controller_update_logic_game(st_context *state, st_mouse *mouse, st_input *input)
 {
-    update_logic_game(state);
+    update_logic_game(state, mouse, input);
 }
 
 void controller_update_render_game(st_render_data *render, double time)

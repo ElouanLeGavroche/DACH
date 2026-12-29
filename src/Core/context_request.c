@@ -32,11 +32,7 @@ void context_request(st_engine *engine_state){
             {
                 fprintf(stderr, "Erreur lors du poussage du contexte dans la stack.\n");
             }
-            else
-            {
-                link_input(engine_state->stack_context.current_context);
-                link_mouse(engine_state->stack_context.current_context);
-            }
+
         }
         break;
 
@@ -48,12 +44,7 @@ void context_request(st_engine *engine_state){
         {
             fprintf(stderr, "Erreur lors de la sortie du context de la stack.\n");
         }
-        else
-        {
-            // On relie le clavier au nouveau context
-            link_input(engine_state->stack_context.current_context);
-            link_mouse(engine_state->stack_context.current_context);
-        }
+
         break;
     
     case CONTEXT_ACTION_QUIT:
@@ -87,11 +78,6 @@ void context_request(st_engine *engine_state){
             if(res != RES_DONE)
             {
                 fprintf(stderr, "Erreur lors du poussage du contexte dans la stack.\n");
-            }
-            else
-            {
-                link_input(engine_state->stack_context.current_context);
-                link_mouse(engine_state->stack_context.current_context);
             }
         }
         break;

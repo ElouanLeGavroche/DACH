@@ -6,6 +6,6 @@
 
 #include "../../../types.h"
 
-void update_logic_pause_menu(st_context *state);
+void update_logic_pause_menu(st_context *state, st_mouse *mouse, st_input *input);
 
 #endif

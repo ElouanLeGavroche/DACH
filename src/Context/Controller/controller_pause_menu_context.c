@@ -50,9 +50,9 @@ int init_pause_menu(st_context *state)
     return RES_DONE;
 }
 
-void controller_update_logic_pause_menu(st_context *state)
+void controller_update_logic_pause_menu(st_context *state, st_mouse *mouse, st_input *input)
 {
-    update_logic_pause_menu(state);
+    update_logic_pause_menu(state, mouse, input);
 }
 
 void controller_update_render_pause_menu(st_render_data *render, double time)

@@ -72,12 +72,12 @@ void pressed_key_callback(GLFWwindow *window, int key, int scancode, int action,
  * @brief Cette fonction permet de lié le callback au context actuel, 
  * il est important de toujours l'initialiser à chaque nouveau context.
  */
-void link_input(st_context *state)
+void link_input(st_input *input)
 {
     // Liée la strucures des entrée dans la fenêtre pour le callback
     GLFWwindow *window = glfwGetCurrentContext();
     st_window_user_data *data = glfwGetWindowUserPointer(window);
-    data->input = &state->inputs;
+    data->input = input;
     
     glfwSetKeyCallback(window, pressed_key_callback);
   

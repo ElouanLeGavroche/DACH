@@ -11,7 +11,7 @@
 #include "../../Core/clock.h"
 #include "../../Shared_tools/Math/ray_casting.h"
 
-void update_logic_game(st_context *state);
+void update_logic_game(st_context *state, st_mouse *mouse, st_input *input);
 
 /**
  * @brief ici l'on va définir les vecteur de position de l'instance, 

@@ -71,6 +71,10 @@ bool ray_box(st_ray ray, vec3 box_min, vec3 box_max, float *t_hit, int *axis)
     float tmin = -FLT_MAX; 
     float tmax = FLT_MAX;
     int hit_axis = -1;
+    
+    int best = -1;
+    int temp_best = -FLT_MAX;
+
 
     int i;
     // Accès sous forme de tableaux pour boucler proprement sur les 3 axes 
@@ -108,10 +112,16 @@ bool ray_box(st_ray ray, vec3 box_min, vec3 box_max, float *t_hit, int *axis)
         {
             return false;
         }
+
+        if(t1 > temp_best)
+        {
+            best = t1;
+            temp_best = t1;
+        }
     
     }
 
-    if (tmax < 0.0f) 
+    if (tmax < 0.0f || best == -1) 
     {
         return false;
     }
@@ -125,5 +135,7 @@ bool ray_box(st_ray ray, vec3 box_min, vec3 box_max, float *t_hit, int *axis)
     }
 
     if (axis) *axis = hit_axis;
+
+    printf("Le minimum : %f\n", tmin);
     return true;
 }
