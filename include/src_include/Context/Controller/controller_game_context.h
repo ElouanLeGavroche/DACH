@@ -26,5 +26,7 @@ void controller_update_render_game(st_render_data *render, double time);
 int init_game(st_context *state);
 int create_render_world(st_context *state, st_parsed_country *country);
 void controller_update_logic_game(st_context *state, st_mouse *mouse, st_input *input);
+void controller_update_game_input(st_context *state, st_input *input);
+
 
 #endif

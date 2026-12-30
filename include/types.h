@@ -266,6 +266,8 @@ typedef struct st_context
     void (*update_logic_context)(st_context *state, st_mouse *mouse, st_input *input);
     // Le rendu ne connait que les données liée au rendu
     void (*update_render_context)(st_render_data *render, double time);
+    // Update des entrée clavier souris
+    void (*handle_input)(st_context *state, st_input *input);
 
     // Structure sépcifique à un context
     void *model;

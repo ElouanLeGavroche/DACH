@@ -57,6 +57,12 @@ void controller_update_render_game(st_render_data *render, double time)
     update_render_game(render, time);
 }
 
+void controller_update_game_input(st_context *state, st_input *input)
+{
+    printf("zeubir\n");
+    handle_input_game(state, input);
+}
+
 /**
  * VERSION QUICK & DIRTY TEMPORAIRE !!
  */
@@ -180,13 +186,25 @@ int create_render_world(st_context *state, st_parsed_country *country)
 st_context* create_game_context()
 {
     struct st_context *game_state = calloc(sizeof(st_context), sizeof(st_context));
-    struct st_game_model *model = calloc(sizeof(st_game_model), sizeof(st_game_model));
+    if(!game_state)
+    {
+        fprintf(stderr, "Allocation échouer : %s\n", strerror(errno));
+        return NULL;
+    }
 
+    struct st_game_model *model = calloc(sizeof(st_game_model), sizeof(st_game_model));
+    if(!model)
+    {
+        fprintf(stderr, "Allocation échouer : %s\n", strerror(errno));
+        return NULL;
+    }
+    
     game_state->id = C_GAME;
     
     game_state->init_state = init_game;
     game_state->update_logic_context = controller_update_logic_game;
     game_state->update_render_context = controller_update_render_game;
+    game_state->handle_input = controller_update_game_input;
 
     game_state->politicy.input_bellow = false;
     game_state->politicy.render_bellow = false;
@@ -200,7 +218,18 @@ st_context* create_game_context()
     game_state->request.action = CONTEXT_ACTION_NONE;
     game_state->request.target = C_NONE;
 
+    model->cmd.back_to_menu = false;
+    model->cmd.go_down = false;
+    model->cmd.go_left = false;
+    model->cmd.go_right = false;
+    model->cmd.go_up = false;
+    model->cmd.pause_menu = false;
+    model->cmd.reload_context = false;
+    model->cmd.turn_left = false;
+    model->cmd.turn_right = false;
+
     game_state->model = model;
+
 
     return game_state;
 }

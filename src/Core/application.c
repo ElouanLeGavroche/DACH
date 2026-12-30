@@ -106,10 +106,13 @@ void mainloop(st_engine *engine_state){
         /* Mettre à jour la taille de la fenêtre dans le context */
         update_context(engine_state);
 
+        // Entrées //
+        handle_input(engine_state->stack_context, &engine_state->input, engine_state->stack_context.level_of_depth);
         // Logique //
         update_logique(engine_state->stack_context, 0, engine_state->dt_time, &engine_state->mouse, &engine_state->input);
         // Rendu //
         update_render(engine_state->stack_context, 0, engine_state->dt_time, engine_state->window);
+
 
         /* on va regarder s'il y a eu des requête fait pour les contextes */
         context_request(engine_state);
@@ -162,7 +165,21 @@ void update_context(st_engine *engine)
 /*
  * @brief permet d'aller chercher les inputs dans chaque context
 */
-void handle_input(st_input *input, st_stack stack, int depth)
+void handle_input(st_stack stack, st_input *input, int depth)
 {
-    if(stack.stack_context[depth]->politicy.input_bellow == true && dept + 1 < stack.level_of_depth)
+    printf("okk depth : %d\n", depth);
+    
+    if(stack.stack_context[depth - 1]->politicy.input_bellow == true && depth - 1 > 0)
+    {
+        printf("non timy !!\n");
+        stack.stack_context[depth - 1]->handle_input(stack.stack_context[depth - 1], input);
+        handle_input(stack, input, depth - 1);
+    }
+    printf("%d %d \n", depth, stack.level_of_depth);
+    if(depth == stack.level_of_depth)
+    {
+        printf("ici\n");
+        stack.stack_context[depth - 1]->handle_input(stack.stack_context[depth - 1], input);
+    }
+    
 }

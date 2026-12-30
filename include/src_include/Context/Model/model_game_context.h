@@ -34,5 +34,7 @@ void move_camera(st_camera *camera, int dir);
  */
 void zoom_camera(st_camera *camera, st_mouse *mouse);
 
+void handle_input_game(st_context *state, st_input *input);
+
 
 #endif

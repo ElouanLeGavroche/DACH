@@ -312,9 +312,39 @@ typedef struct st_parsed_country
 /*
 Un peu un fourre tout, met plijus da implij
 */
+
+typedef struct st_game_actions
+{
+    bool back_to_menu;
+    bool pause_menu;
+
+    bool reload_context;
+
+    // Direction de la caméra
+    bool go_up, go_down, go_left, go_right;
+
+    // Rotation de la caméra
+    bool turn_left, turn_right;
+
+}st_game_actions;
+
 typedef struct st_game_model
 {
     st_country *country;
+    st_game_actions cmd;
 }st_game_model;
+
+
+typedef struct st_main_menu_actions
+{
+    bool launch_game; 
+    bool exit_game;
+
+}st_main_menu_actions;
+
+typedef struct st_main_menu_model
+{
+    st_main_menu_actions cmd;
+}st_main_menu_model;
 
 #endif

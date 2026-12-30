@@ -56,7 +56,7 @@ int init_menu(st_context *state)
     create_an_object(HOUSE, house, grass_texture, main_shader, house_transform, group);
     create_an_object(SQUARE, tile, grass_texture, main_shader, floor, group);
     create_an_object(BACKGROUND_PLANE, background, background_plane_text, main_shader, background_plane_trans, group);
-    
+
     printf("Context menu initier\n");
     return RES_DONE;
 }
@@ -72,6 +72,11 @@ void controller_update_render_main_menu(st_render_data *render, double time)
     update_render_main_menu(render, time);
 }
 
+void controller_update_main_menu_input(st_context *state, st_input *input)
+{
+    handle_input_main_menu(state, input);
+}
+
 st_context* create_main_menu_context()
 {
     st_context *main_menu_state = calloc(sizeof(st_context), sizeof(st_context));
@@ -80,11 +85,20 @@ st_context* create_main_menu_context()
         fprintf(stderr, "Allocation échouer : %s\n", strerror(errno));
         return NULL;
     }
+    
+    st_main_menu_model *model = malloc(sizeof(st_main_menu_model));
+    if(!model)
+    {
+        fprintf(stderr, "Allocation échouer : %s\n", strerror(errno));
+        return NULL;
+    }
+
     main_menu_state->id = C_MAIN_MENU;
     
     main_menu_state->init_state = init_menu;
     main_menu_state->update_logic_context = controller_update_logic_main_menu;
     main_menu_state->update_render_context = controller_update_render_main_menu;
+    main_menu_state->handle_input = controller_update_main_menu_input;
 
     main_menu_state->politicy.input_bellow = false;
     main_menu_state->politicy.render_bellow = false;
@@ -96,6 +110,13 @@ st_context* create_main_menu_context()
 
     main_menu_state->request.action = CONTEXT_ACTION_NONE;
     main_menu_state->request.target = C_NONE;
+
+    //Lié le model au context
+    
+    model->cmd.exit_game = false;
+    model->cmd.launch_game = false;
+    main_menu_state->model = model;
+
 
     return main_menu_state;
 }
