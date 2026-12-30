@@ -62,9 +62,9 @@ int init_menu(st_context *state)
 }
 
 
-void controller_update_logic_main_menu(st_context *state, st_mouse *mouse, st_input *input)
+void controller_update_logic_main_menu(st_context *state, st_mouse *mouse)
 {
-    update_logic_main_menu(state, mouse, input);
+    update_logic_main_menu(state, mouse);
 }
 
 void controller_update_render_main_menu(st_render_data *render, double time)
@@ -74,7 +74,35 @@ void controller_update_render_main_menu(st_render_data *render, double time)
 
 void controller_update_main_menu_input(st_context *state, st_input *input)
 {
-    handle_input_main_menu(state, input);
+    if(!state || !input)
+    {
+        fprintf(stderr, "Entrée invalide.\n");
+        return;
+    }
+    
+    st_main_menu_model *model = (st_main_menu_model*)state->model;
+    if(!model)
+    {
+        fprintf(stderr, "Erreur lors de la création de la variable tampon dans handle input.\n");
+        return;
+    }
+    if(input->release[KEY_UP] == true)
+    {
+        model->cmd.launch_game = true;
+        input->release[KEY_UP] = false;
+    }
+    if(input->release[KEY_ESCAPE] == true)
+    {   
+        model->cmd.exit_game = true;
+        input->release[KEY_ESCAPE] = false;
+    }
+}
+
+st_main_menu_model reset_handle_input_main_menu(st_main_menu_model model)
+{
+
+    memset(&model.cmd, false, sizeof(model.cmd));
+    return model;
 }
 
 st_context* create_main_menu_context()
@@ -113,8 +141,7 @@ st_context* create_main_menu_context()
 
     //Lié le model au context
     
-    model->cmd.exit_game = false;
-    model->cmd.launch_game = false;
+    *model = reset_handle_input_main_menu(*model);
     main_menu_state->model = model;
 
 

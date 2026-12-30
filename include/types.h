@@ -2,6 +2,7 @@
 #define TYPES
 
 #include <stdbool.h>
+#include <string.h>
 #include <stdlib.h>
 #include <stdatomic.h>
 #include <pthread.h>
@@ -263,7 +264,7 @@ typedef struct st_context
     // L'initialiseur connait tout
     int (*init_state)(st_context *state);
     // La logique ne connaitra que les model
-    void (*update_logic_context)(st_context *state, st_mouse *mouse, st_input *input);
+    void (*update_logic_context)(st_context *state, st_mouse *mouse);
     // Le rendu ne connait que les données liée au rendu
     void (*update_render_context)(st_render_data *render, double time);
     // Update des entrée clavier souris

@@ -1,6 +1,6 @@
 #include "../../../include/src_include/Context/Model/model_game_context.h"
 
-void update_logic_game(st_context *state, st_mouse *mouse, st_input *input)
+void update_logic_game(st_context *state, st_mouse *mouse)
 {
 
     st_game_model *game_model = (st_game_model *)state->model;
@@ -16,7 +16,6 @@ void update_logic_game(st_context *state, st_mouse *mouse, st_input *input)
         state->request.action = CONTEXT_ACTION_PUSH;
         state->request.target = C_PAUSE_MENU;
         
-        input->release[KEY_ESCAPE] = false; 
     }
     if(game_model->cmd.reload_context)
     {
@@ -103,8 +102,6 @@ void update_logic_game(st_context *state, st_mouse *mouse, st_input *input)
     }
 
     zoom_camera(&state->render.camera, mouse);  
-    
-    *game_model = reset_handle_input_game(*game_model);
 }
 
 
@@ -177,76 +174,3 @@ mat4* init_map(int amount, st_loaded_tile_map *tiles)
     return positions;
 }
 
-st_game_model reset_handle_input_game(st_game_model model)
-{
-
-    memset(&model.cmd, false, sizeof(model.cmd));
-    return model;
-}
-
-void handle_input_game(st_context *state, st_input *input)
-{
-    printf("ofkeoeoefkskfo\n");
-    if(!state || !input)
-    {
-        fprintf(stderr, "Entrée invalide.\n");
-        return;
-    }
-    
-    st_game_model *model = (st_game_model*)state->model;
-    if(!model)
-    {
-        fprintf(stderr, "Erreur lors de la création de la variable tampon dans handle input.\n");
-        return;
-    }
-    if(input->release[KEY_DOWN] == true)
-    {
-        model->cmd.back_to_menu = true;
-
-        input->release[KEY_DOWN] = false;
-    }
-    if(input->release[KEY_ESCAPE] == true)
-    {
-        model->cmd.pause_menu = true;
-        
-        input->release[KEY_ESCAPE] = false; 
-    }
-    if(input->release[KEY_ENTER] == true)
-    {
-        model->cmd.reload_context = true;
-
-        input->release[KEY_ENTER] = false; 
-    }
-
-    // Déplacement de la caméra
-    if(input->down[KEY_Z] || input->pressed[KEY_Z])
-    {
-        model->cmd.go_up = true;
-    }
-    if(input->down[KEY_Q] || input->pressed[KEY_Q])
-    {
-        model->cmd.go_left = true;
-    }
-    if(input->down[KEY_S] || input->pressed[KEY_S])
-    {
-        model->cmd.go_down = true;
-    }
-    if(input->down[KEY_D] || input->pressed[KEY_D])
-    {
-        model->cmd.go_right = true;
-    }
-    if(input->release[KEY_A])
-    {
-        
-        model->cmd.turn_left = true;
-
-        input->release[KEY_A] = false;
-    }
-    if(input->release[KEY_E])
-    {
-        model->cmd.turn_right = true;
-
-        input->release[KEY_E] = false;
-    }
-
-}

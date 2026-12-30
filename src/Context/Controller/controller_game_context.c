@@ -47,9 +47,9 @@ int init_game(st_context *state)
     return RES_DONE;
 }
 
-void controller_update_logic_game(st_context *state, st_mouse *mouse, st_input *input)
+void controller_update_logic_game(st_context *state, st_mouse *mouse)
 {
-    update_logic_game(state, mouse, input);
+    update_logic_game(state, mouse);
 }
 
 void controller_update_render_game(st_render_data *render, double time)
@@ -59,8 +59,67 @@ void controller_update_render_game(st_render_data *render, double time)
 
 void controller_update_game_input(st_context *state, st_input *input)
 {
-    printf("zeubir\n");
-    handle_input_game(state, input);
+    if(!state || !input)
+    {
+        fprintf(stderr, "Entrée invalide.\n");
+        return;
+    }
+    
+    st_game_model *model = (st_game_model*)state->model;
+    if(!model)
+    {
+        fprintf(stderr, "Erreur lors de la création de la variable tampon dans handle input.\n");
+        return;
+    }
+    if(input->release[KEY_DOWN] == true)
+    {
+        model->cmd.back_to_menu = true;
+
+        input->release[KEY_DOWN] = false;
+    }
+    if(input->release[KEY_ESCAPE] == true)
+    {
+        model->cmd.pause_menu = true;
+        
+        input->release[KEY_ESCAPE] = false; 
+    }
+    if(input->release[KEY_ENTER] == true)
+    {
+        model->cmd.reload_context = true;
+
+        input->release[KEY_ENTER] = false; 
+    }
+
+    // Déplacement de la caméra
+    if(input->down[KEY_Z] || input->pressed[KEY_Z])
+    {
+        model->cmd.go_up = true;
+    }
+    if(input->down[KEY_Q] || input->pressed[KEY_Q])
+    {
+        model->cmd.go_left = true;
+    }
+    if(input->down[KEY_S] || input->pressed[KEY_S])
+    {
+        model->cmd.go_down = true;
+    }
+    if(input->down[KEY_D] || input->pressed[KEY_D])
+    {
+        model->cmd.go_right = true;
+    }
+    if(input->release[KEY_A])
+    {
+        
+        model->cmd.turn_left = true;
+
+        input->release[KEY_A] = false;
+    }
+    if(input->release[KEY_E])
+    {
+        model->cmd.turn_right = true;
+
+        input->release[KEY_E] = false;
+    }
 }
 
 /**
@@ -218,18 +277,17 @@ st_context* create_game_context()
     game_state->request.action = CONTEXT_ACTION_NONE;
     game_state->request.target = C_NONE;
 
-    model->cmd.back_to_menu = false;
-    model->cmd.go_down = false;
-    model->cmd.go_left = false;
-    model->cmd.go_right = false;
-    model->cmd.go_up = false;
-    model->cmd.pause_menu = false;
-    model->cmd.reload_context = false;
-    model->cmd.turn_left = false;
-    model->cmd.turn_right = false;
-
+    *model = reset_handle_input_game(*model);
     game_state->model = model;
 
 
     return game_state;
+}
+
+
+st_game_model reset_handle_input_game(st_game_model model)
+{
+
+    memset(&model.cmd, false, sizeof(model.cmd));
+    return model;
 }

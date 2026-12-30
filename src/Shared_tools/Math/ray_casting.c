@@ -61,8 +61,6 @@ void ray_casting(tuple_int_duo size_window, st_mouse mouse, st_camera camera, st
     glm_vec3_negate_to(camera.front, res->direction);
     glm_vec3_normalize(res->direction);
 
-    float t = camera.far_z;
-
 }
 
 bool ray_box(st_ray ray, vec3 box_min, vec3 box_max, float *t_hit, int *axis)
@@ -73,7 +71,7 @@ bool ray_box(st_ray ray, vec3 box_min, vec3 box_max, float *t_hit, int *axis)
     int hit_axis = -1;
     
     int best = -1;
-    int temp_best = -FLT_MAX;
+    int temp_best = -INT32_MAX;
 
 
     int i;

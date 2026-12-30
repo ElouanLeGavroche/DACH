@@ -18,8 +18,11 @@ st_context* create_main_menu_context();
 
 int init_menu(st_context *state);
 void controller_update_render_main_menu(st_render_data *render, double time);
-void controller_update_logic_main_menu(st_context *state, st_mouse *mouse, st_input *input);
+void controller_update_logic_main_menu(st_context *state, st_mouse *mouse);
 void controller_update_main_menu_input(st_context *state, st_input *input);
+
+st_main_menu_model reset_handle_input_main_menu(st_main_menu_model model);
+
 
 
 #endif

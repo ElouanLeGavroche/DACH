@@ -107,9 +107,9 @@ void mainloop(st_engine *engine_state){
         update_context(engine_state);
 
         // Entrées //
-        handle_input(engine_state->stack_context, &engine_state->input, engine_state->stack_context.level_of_depth - 1);
+        handle_input(engine_state->stack_context, &engine_state->input);
         // Logique //
-        update_logique(engine_state->stack_context, 0, engine_state->dt_time, &engine_state->mouse, &engine_state->input);
+        update_logique(engine_state->stack_context, 0, engine_state->dt_time, &engine_state->mouse);
         // Rendu //
         update_render(engine_state->stack_context, 0, engine_state->dt_time, engine_state->window);
 
@@ -127,13 +127,13 @@ void mainloop(st_engine *engine_state){
     view_close_window();
 }
 
-void update_logique(st_stack stack, int depth, double dt, st_mouse *mouse, st_input *input)
+void update_logique(st_stack stack, int depth, double dt, st_mouse *mouse)
 {
     if(stack.stack_context[depth]->politicy.update_bellow == true && depth + 1 < stack.level_of_depth)
     {
-        update_logique(stack, depth + 1, dt, mouse, input);
+        update_logique(stack, depth + 1, dt, mouse);
     }
-    stack.stack_context[depth]->update_logic_context(stack.stack_context[depth], mouse, input);
+    stack.stack_context[depth]->update_logic_context(stack.stack_context[depth], mouse);
 
 }
 
@@ -165,16 +165,14 @@ void update_context(st_engine *engine)
 /*
  * @brief permet d'aller chercher les inputs dans chaque context
 */
-void handle_input(st_stack stack, st_input *input, int depth)
+void handle_input(st_stack stack, st_input *input)
 {
-    printf("okk depth : %d %d\n", depth, stack.stack_context[depth]->id);
-    
-    if(stack.stack_context[depth - 1]->politicy.input_bellow == true && depth - 1 >= 0)
+    int i;
+    for(i = 0; i <= stack.level_of_depth; i ++)
     {
-        printf("non timy !!\n");   
-        handle_input(stack, input, depth - 1);
+        printf("%d\n", i);
+        st_context *c = stack.stack_context[i];
+        c->handle_input(c, input);
+        if(!c->politicy.update_bellow) memset(input, 0, sizeof *input);
     }
-    stack.stack_context[depth]->handle_input(stack.stack_context[depth], input);
-    printf("%d %d \n", depth, stack.level_of_depth);
-    
 }

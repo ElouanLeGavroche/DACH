@@ -347,4 +347,16 @@ typedef struct st_main_menu_model
     st_main_menu_actions cmd;
 }st_main_menu_model;
 
+typedef struct st_pause_menu_actions
+{
+    bool back_to_game;
+    
+}st_pause_menu_actions;
+
+typedef struct st_pause_menu_model
+{
+    st_pause_menu_actions cmd;
+}st_pause_menu_model;
+
+
 #endif

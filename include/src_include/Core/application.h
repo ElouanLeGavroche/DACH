@@ -23,9 +23,9 @@
 int init_application();
 void mainloop(st_engine *engine_state);
 
-void update_logique(st_stack stack, int depth, double dt, st_mouse *mouse, st_input *input);
+void update_logique(st_stack stack, int depth, double dt, st_mouse *mouse);
 void update_render(st_stack stack, int depth, double dt, st_loaded_windows_data window);
-void handle_input(st_stack stack, st_input *input, int depth);
+void handle_input(st_stack stack, st_input *input);
 
 void update_context(st_engine *engine);
 

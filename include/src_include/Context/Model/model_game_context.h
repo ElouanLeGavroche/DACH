@@ -11,7 +11,7 @@
 #include "../../Core/clock.h"
 #include "../../Shared_tools/Math/ray_casting.h"
 
-void update_logic_game(st_context *state, st_mouse *mouse, st_input *input);
+void update_logic_game(st_context *state, st_mouse *mouse);
 
 /**
  * @brief ici l'on va définir les vecteur de position de l'instance, 
@@ -33,9 +33,6 @@ void move_camera(st_camera *camera, int dir);
  * @brief Gère uniquement le zoom de la caméra
  */
 void zoom_camera(st_camera *camera, st_mouse *mouse);
-
-void handle_input_game(st_context *state, st_input *input);
-st_game_model reset_handle_input_game(st_game_model model);
 
 
 #endif
