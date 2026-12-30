@@ -107,7 +107,7 @@ void mainloop(st_engine *engine_state){
         update_context(engine_state);
 
         // Entrées //
-        handle_input(engine_state->stack_context, &engine_state->input, engine_state->stack_context.level_of_depth);
+        handle_input(engine_state->stack_context, &engine_state->input, engine_state->stack_context.level_of_depth - 1);
         // Logique //
         update_logique(engine_state->stack_context, 0, engine_state->dt_time, &engine_state->mouse, &engine_state->input);
         // Rendu //
@@ -167,19 +167,14 @@ void update_context(st_engine *engine)
 */
 void handle_input(st_stack stack, st_input *input, int depth)
 {
-    printf("okk depth : %d\n", depth);
+    printf("okk depth : %d %d\n", depth, stack.stack_context[depth]->id);
     
-    if(stack.stack_context[depth - 1]->politicy.input_bellow == true && depth - 1 > 0)
+    if(stack.stack_context[depth - 1]->politicy.input_bellow == true && depth - 1 >= 0)
     {
-        printf("non timy !!\n");
-        stack.stack_context[depth - 1]->handle_input(stack.stack_context[depth - 1], input);
+        printf("non timy !!\n");   
         handle_input(stack, input, depth - 1);
     }
+    stack.stack_context[depth]->handle_input(stack.stack_context[depth], input);
     printf("%d %d \n", depth, stack.level_of_depth);
-    if(depth == stack.level_of_depth)
-    {
-        printf("ici\n");
-        stack.stack_context[depth - 1]->handle_input(stack.stack_context[depth - 1], input);
-    }
     
 }

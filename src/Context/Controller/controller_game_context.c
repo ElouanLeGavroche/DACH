@@ -206,7 +206,7 @@ st_context* create_game_context()
     game_state->update_render_context = controller_update_render_game;
     game_state->handle_input = controller_update_game_input;
 
-    game_state->politicy.input_bellow = false;
+    game_state->politicy.input_bellow = true;
     game_state->politicy.render_bellow = false;
     game_state->politicy.update_bellow = false;
 

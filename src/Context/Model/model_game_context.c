@@ -102,7 +102,9 @@ void update_logic_game(st_context *state, st_mouse *mouse, st_input *input)
 
     }
 
-    zoom_camera(&state->render.camera, mouse);    
+    zoom_camera(&state->render.camera, mouse);  
+    
+    *game_model = reset_handle_input_game(*game_model);
 }
 
 
@@ -140,6 +142,7 @@ void move_camera(st_camera *camera, int dir)
     default:
         break;
     }
+
 }
 
 void zoom_camera(st_camera *camera, st_mouse *mouse)
@@ -172,6 +175,13 @@ mat4* init_map(int amount, st_loaded_tile_map *tiles)
     }
 
     return positions;
+}
+
+st_game_model reset_handle_input_game(st_game_model model)
+{
+
+    memset(&model.cmd, false, sizeof(model.cmd));
+    return model;
 }
 
 void handle_input_game(st_context *state, st_input *input)
