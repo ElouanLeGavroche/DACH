@@ -167,12 +167,10 @@ void update_context(st_engine *engine)
 */
 void handle_input(st_stack stack, st_input *input)
 {
-    int i;
-    for(i = 0; i <= stack.level_of_depth; i ++)
-    {
-        printf("%d\n", i);
-        st_context *c = stack.stack_context[i];
-        c->handle_input(c, input);
-        if(!c->politicy.update_bellow) memset(input, 0, sizeof *input);
-    }
+    for(int i = 0; i < stack.level_of_depth; i++)
+{
+    st_context *c = stack.stack_context[i];
+    c->handle_input(c, input);
+    if(!c->politicy.input_bellow) memset(input, 0, sizeof *input);
+}
 }
