@@ -74,6 +74,8 @@ void controller_update_input_pause_menu(st_context *state, st_input *input)
         fprintf(stderr, "Erreur lors de la création de la variable tampon dans handle input.\n");
         return;
     }
+    memset(&model->cmd, 0, sizeof model->cmd);
+
     if(input->release[KEY_DOWN] == true)
     {
         model->cmd.back_to_game = true;
@@ -121,7 +123,7 @@ st_context* create_pause_menu_context()
 
     pause_menu_state->politicy.input_bellow = true;
     pause_menu_state->politicy.render_bellow = true;
-    pause_menu_state->politicy.update_bellow = false;
+    pause_menu_state->politicy.update_bellow = true;
 
     return pause_menu_state;
 }

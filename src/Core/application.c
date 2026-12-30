@@ -162,15 +162,19 @@ void update_context(st_engine *engine)
 
 }
 
-/*
+/**
  * @brief permet d'aller chercher les inputs dans chaque context
 */
 void handle_input(st_stack stack, st_input *input)
 {
+    st_input empty = {0};
+    bool lock = false;
+
     for(int i = 0; i < stack.level_of_depth; i++)
-{
-    st_context *c = stack.stack_context[i];
-    c->handle_input(c, input);
-    if(!c->politicy.input_bellow) memset(input, 0, sizeof *input);
-}
+    {
+        st_context *c = stack.stack_context[i];
+        c->handle_input(c, lock ? &empty : input);
+        if(!c->politicy.input_bellow) lock = true;
+    }
+    
 }

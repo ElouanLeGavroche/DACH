@@ -110,6 +110,7 @@ clean:
 	rm -rf $(CORE)*.o $(CORE)*.d
 	rm -rf $(PLATFORM)*.o $(PLATFORM)*.d
 	rm -rf $(RENDERER)*.o $(RENDERER)*.d
+	rm -rf $(MATH_TOOL)*.o $(MATH_TOOL)*.d
 	rm -rf *.o
 	rm -rf *.d
 	rm -rf out/DACH

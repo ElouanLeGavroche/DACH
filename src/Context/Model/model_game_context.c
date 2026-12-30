@@ -65,12 +65,12 @@ void update_logic_game(st_context *state, st_mouse *mouse)
     bool hit;
 
     int num_tiles = game_model->country->size_x * game_model->country->size_y; 
-
+    
+    state->render.x = -1;
+    state->render.y = -1;
     for (i = 0; i < num_tiles; i ++)
     {
-        // Verifier les cases vides
-        if(game_model->country->tiles[i].type != 0)
-        {
+      
             st_country *c = game_model->country;
             float cx = 2.0f * (i % c->size_x);   // centre en x
             float cz = 2.0f * (i / c->size_x);   // centre en z
@@ -91,13 +91,6 @@ void update_logic_game(st_context *state, st_mouse *mouse)
 
                 state->render.actuel = i;
             }
-
-        }
-        else
-        {
-            state->render.x = -1;
-            state->render.y = -1;
-        }
 
     }
 

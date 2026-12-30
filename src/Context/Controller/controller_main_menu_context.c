@@ -86,6 +86,8 @@ void controller_update_main_menu_input(st_context *state, st_input *input)
         fprintf(stderr, "Erreur lors de la création de la variable tampon dans handle input.\n");
         return;
     }
+    memset(&model->cmd, 0, sizeof model->cmd);
+    
     if(input->release[KEY_UP] == true)
     {
         model->cmd.launch_game = true;
